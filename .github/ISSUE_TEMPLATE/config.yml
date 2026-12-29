@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discussions / 자유 의견 및 Q&A
+    url: https://github.com/starcrislab-alt/starT/discussions
+    about: Ask questions, share feedback, tips, or discuss general ideas. (질문, 사용 후기, 자유 의견을 남겨주세요.)
+  - name: Wiki / 문서 및 가이드
+    url: https://github.com/starcrislab-alt/starT/wiki
+    about: Browse guides, connection tips, and shortcuts. (사용 가이드 및 연결 설정 팁을 확인하세요.)

@@ -1,0 +1,78 @@
+name: Bug Report / 버그 제보
+description: Report a bug or unexpected behavior in StarT (버그나 예상치 못한 동작을 제보합니다)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Both **English** and **한국어** are welcome.
+        버그를 제보해 주셔서 감사합니다. **한국어** 또는 **영어**로 편하게 작성해 주세요.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 문제 설명
+      description: Briefly describe what went wrong. (발생한 문제를 간단히 설명해 주세요.)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protocol / 프로토콜
+      options:
+        - SSH2
+        - Telnet
+        - UI / Terminal Rendering / IME
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 재현 방법
+      description: How can we reproduce this issue? (문제를 재현할 수 있는 단계를 적어 주세요.)
+      placeholder: |
+        1. Open StarT
+        2. Connect to ...
+        3. Run ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior / 기대 동작 vs 실제 동작
+      description: What did you expect to happen, and what actually happened?
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: StarT Version / 버전
+      description: Which version of StarT are you using? (예: v0.1.0)
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows Version / OS 버전
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context / 추가 정보 (원격 OS, 스크린샷 등)
+      description: Include remote server OS (e.g., Ubuntu 24.04, CentOS 7), terminal apps (`vim`, `tmux`), or screenshots if helpful. Do not share private keys or passwords.
+    validations:
+      required: false
