@@ -13,7 +13,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows)](https://www.microsoft.com/windows)
 [![Protocols](https://img.shields.io/badge/Protocols-SSH2%20%7C%20Telnet-22C55E)](#features)
 [![UI Languages](https://img.shields.io/badge/UI-KO%20%7C%20EN%20%7C%20JA%20%7C%20ZH-60A5FA)](#multi-language-ui)
-[![Size](https://img.shields.io/badge/Binary-~3.05%20MB%20Single%20EXE-blue)](#performance)
+[![Size](https://img.shields.io/badge/Binary-~2.97%20MB%20Single%20EXE-blue)](#performance)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 <br />
@@ -39,9 +39,9 @@
 | **최신 빌드 다운로드** | **[`starT.exe` 직접 다운로드 (Latest Release)](https://github.com/starcrislab-alt/starT/releases/latest/download/starT.exe)** |
 | **릴리즈 페이지** | [GitHub Releases (`v0.1.0`)](https://github.com/starcrislab-alt/starT/releases/latest) |
 | **지원 환경** | Windows 10 / 11 (64-bit, `x86_64`) |
-| **배포 형태 / 크기** | 단일 포터블 실행 파일 (`~3.05 MB` / `3,195,392 bytes`) |
+| **배포 형태 / 크기** | 단일 포터블 실행 파일 (`~2.97 MB` / `3,112,448 bytes`) |
 | **필수 런타임** | 없음 (추가 DLL, WebView2, .NET, VC++ 재배포 패키지 불필요) |
-| **SHA-256 (`v0.1.0`)** | `6f2e7ebdb9ca03df0b80bab15c594e59faabe31652ba02962994b6e186485ff1` |
+| **SHA-256 (`v0.1.0`)** | `8ea41fa8e38e90641d464cd19938a4ce94dae4902c2f21a6251690a4201ebaf7` |
 
 > **사용 안내**
 > - **즉시 실행**: 다운로드한 `starT.exe`를 원하는 폴더에 두고 더블클릭하면 바로 실행됩니다. (포터블 모드는 실행 파일과 같은 폴더에 `sessions.json`을 생성해 사용)
@@ -53,7 +53,7 @@
 ## Overview
 
 **StarT**는 Windows 10/11 환경에서 **가볍고 빠른 Linux 원격 접속**을 위해 Rust와 순수 Win32 API로 개발된 독립 실행형 멀티 탭 터미널 클라이언트입니다.  
-Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일(~3.05 MB)** 만으로 즉시 실행되며, SSH2와 Telnet 접속을 기본 지원합니다.
+Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일(~2.97 MB)** 만으로 즉시 실행되며, SSH2와 Telnet 접속을 기본 지원합니다.
 
 ---
 
@@ -100,7 +100,7 @@ Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일
 | Metric | Result |
 | --- | --- |
 | **Terminal Throughput** (ANSI Color + Korean UTF-8 + 5,000-line Scrollback) | **69.0 MB/s** (`10,000 lines / 1.07 MB` in `14.78 ms`, ~676k lines/sec) |
-| **Binary Size** (`starT.exe`, 128×128 Multi-Res Icon + Manifest + VersionInfo) | **~3.05 MB** (`3,195,392 bytes`) |
+| **Binary Size** (`starT.exe`, 128×128 Multi-Res Icon + Manifest + VersionInfo) | **~2.97 MB** (`3,112,448 bytes`) |
 | **External Runtime Dependencies** | **None** (Windows system DLLs only) |
 | **Idle CPU Usage** | **~0%** (Event-driven `PostMessageW` wakeups, no polling) |
 

@@ -13,7 +13,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows)](https://www.microsoft.com/windows)
 [![Protocols](https://img.shields.io/badge/Protocols-SSH2%20%7C%20Telnet-22C55E)](#features)
 [![UI Languages](https://img.shields.io/badge/UI-KO%20%7C%20EN%20%7C%20JA%20%7C%20ZH-60A5FA)](#multi-language-ui)
-[![Size](https://img.shields.io/badge/Binary-~3.05%20MB%20Single%20EXE-blue)](#performance)
+[![Size](https://img.shields.io/badge/Binary-~2.97%20MB%20Single%20EXE-blue)](#performance)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 <br />
@@ -39,9 +39,9 @@ Download the standalone `starT.exe` binary and run it immediately — no install
 | **Latest Build** | **[Direct Download `starT.exe` (Latest Release)](https://github.com/starcrislab-alt/starT/releases/latest/download/starT.exe)** |
 | **Releases Page** | [GitHub Releases (`v0.1.0`)](https://github.com/starcrislab-alt/starT/releases/latest) |
 | **Supported OS** | Windows 10 / 11 (64-bit, `x86_64`) |
-| **Distribution / Size** | Single portable executable (`~3.05 MB` / `3,195,392 bytes`) |
+| **Distribution / Size** | Single portable executable (`~2.97 MB` / `3,112,448 bytes`) |
 | **Runtime Requirements** | None (no extra DLLs, WebView2, .NET, or VC++ Redistributable required) |
-| **SHA-256 (`v0.1.0`)** | `6f2e7ebdb9ca03df0b80bab15c594e59faabe31652ba02962994b6e186485ff1` |
+| **SHA-256 (`v0.1.0`)** | `8ea41fa8e38e90641d464cd19938a4ce94dae4902c2f21a6251690a4201ebaf7` |
 
 > **Notes**
 > - **Instant Launch**: Place `starT.exe` in any folder and double-click to launch. (To enable portable mode, place a `sessions.json` file alongside the executable.)
@@ -53,7 +53,7 @@ Download the standalone `starT.exe` binary and run it immediately — no install
 ## Overview
 
 **StarT** is a standalone, multi-tab Linux terminal client for Windows 10 & 11 built with pure Rust and the native Win32 API.  
-With **no Electron, no WebView2, no GTK, and no external DLLs**, it launches instantaneously from a **single ~3.05 MB `.exe`** and provides native SSH2 and Telnet connectivity out of the box.
+With **no Electron, no WebView2, no GTK, and no external DLLs**, it launches instantaneously from a **single ~2.97 MB `.exe`** and provides native SSH2 and Telnet connectivity out of the box.
 
 ---
 
@@ -100,7 +100,7 @@ Measured on a release build (`opt-level = 3`, `lto = "fat"`, `codegen-units = 1`
 | Metric | Result |
 | --- | --- |
 | **Terminal Throughput** (ANSI Color + Korean UTF-8 + 5,000-line Scrollback) | **69.0 MB/s** (`10,000 lines / 1.07 MB` in `14.78 ms`, ~676k lines/sec) |
-| **Binary Size** (`starT.exe`, 128×128 Multi-Res Icon + Manifest + VersionInfo) | **~3.05 MB** (`3,195,392 bytes`) |
+| **Binary Size** (`starT.exe`, 128×128 Multi-Res Icon + Manifest + VersionInfo) | **~2.97 MB** (`3,112,448 bytes`) |
 | **External Runtime Dependencies** | **None** (Windows system DLLs only) |
 | **Idle CPU Usage** | **~0%** (Event-driven `PostMessageW` wakeups, no polling) |
 
