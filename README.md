@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/starT_icon.png" alt="starT logo" width="96" height="96" />
+<img src="starT.png" alt="StarT logo" width="128" height="128" />
 
 # StarT
 
@@ -8,6 +8,7 @@
 
 *Written in pure Rust + Native Win32 API — Single ~3 MB `.exe`, Zero External DLL Dependencies, 69 MB/s VT100/UTF-8 Throughput*
 
+[![Latest Release](https://img.shields.io/github/v/release/starcrislab-alt/starT?label=Release&color=brightgreen)](https://github.com/starcrislab-alt/starT/releases/latest)
 [![Language](https://img.shields.io/badge/Language-Rust-orange?logo=rust)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows)](https://www.microsoft.com/windows)
 [![Protocols](https://img.shields.io/badge/Protocols-SSH2%20%7C%20Telnet-22C55E)](#features)
@@ -15,16 +16,44 @@
 [![Size](https://img.shields.io/badge/Binary-~3.05%20MB%20Single%20EXE-blue)](#performance)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
+<br />
+
+**English** | [한국어](README.ko.md)
+
+<br />
+
+[![Download Latest starT.exe](https://img.shields.io/badge/Download_Latest-starT.exe_%28Windows_x64%29-2563EB?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/starcrislab-alt/starT/releases/latest/download/starT.exe)
+
+**[Download Latest Build (`starT.exe`)](https://github.com/starcrislab-alt/starT/releases/latest/download/starT.exe)** · **[View All Releases](https://github.com/starcrislab-alt/starT/releases/latest)**
+
 </div>
+
+---
+
+## Download
+
+Download the standalone `starT.exe` binary and run it immediately — no installer required.
+
+| Item | Details |
+| --- | --- |
+| **Latest Build** | **[Direct Download `starT.exe` (Latest Release)](https://github.com/starcrislab-alt/starT/releases/latest/download/starT.exe)** |
+| **Releases Page** | [GitHub Releases (`v0.1.0`)](https://github.com/starcrislab-alt/starT/releases/latest) |
+| **Supported OS** | Windows 10 / 11 (64-bit, `x86_64`) |
+| **Distribution / Size** | Single portable executable (`~3.05 MB` / `3,195,392 bytes`) |
+| **Runtime Requirements** | None (no extra DLLs, WebView2, .NET, or VC++ Redistributable required) |
+| **SHA-256 (`v0.1.0`)** | `6f2e7ebdb9ca03df0b80bab15c594e59faabe31652ba02962994b6e186485ff1` |
+
+> **Notes**
+> - **Instant Launch**: Place `starT.exe` in any folder and double-click to launch. (To enable portable mode, place a `sessions.json` file alongside the executable.)
+> - **Verify Checksum (PowerShell)**: `Get-FileHash .\starT.exe -Algorithm SHA256`
+> - **Windows SmartScreen**: If Windows shows a warning on first run, see [`More info` → `Run anyway`](#security--windows-smartscreen-note).
 
 ---
 
 ## Overview
 
-**StarT**는 Windows 10/11 환경에서 **가볍고 빠른 Linux 원격 접속**을 위해 Rust와 순수 Win32 API로 개발된 독립 실행형 멀티 탭 터미널 클라이언트입니다.  
-Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일(~3.05 MB)** 만으로 즉시 실행되며, SSH2와 Telnet 접속을 기본 지원합니다.
-
-> **StarT** is a standalone, multi-tab Linux terminal emulator for Windows 10/11 built with Rust and native Win32 GDI. It requires **no WebView2, no Electron, and no external DLLs**, delivering instant startup and high-throughput VT100/xterm-256color rendering in a single ~3 MB executable.
+**StarT** is a standalone, multi-tab Linux terminal client for Windows 10 & 11 built with pure Rust and the native Win32 API.  
+With **no Electron, no WebView2, no GTK, and no external DLLs**, it launches instantaneously from a **single ~3.05 MB `.exe`** and provides native SSH2 and Telnet connectivity out of the box.
 
 ---
 
@@ -32,41 +61,41 @@ Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일
 
 ### Protocols (`SSH2` & `Telnet`)
 - **SSH2 (`russh` + `ring`)**
-  - 비밀번호 인증 및 PAM `keyboard-interactive` 자동 폴백
-  - 개인키 파일 인증: **PEM (RSA / Ed25519 / ECDSA / PKCS#8), OpenSSH, PuTTY `.ppk`** 및 암호문(Passphrase) 지원
-  - 최신 OpenSSH(`rsa-sha2-256` / `rsa-sha2-512`) 우선 협상 및 구형 서버(`ssh-rsa`) 자동 폴백
-  - `xterm-256color` PTY 할당, 실시간 창 크기 동기화(`window_change`), 4 MB 수신 윈도우 & TCP `nodelay`
+  - Password authentication with automatic PAM `keyboard-interactive` fallback
+  - Private key authentication: **PEM (RSA / Ed25519 / ECDSA / PKCS#8), OpenSSH, PuTTY `.ppk`** with passphrase support
+  - Prefers modern OpenSSH algorithms (`rsa-sha2-256` / `rsa-sha2-512`) with automatic fallback to legacy `ssh-rsa` servers
+  - `xterm-256color` PTY allocation, real-time window resize sync (`window_change`), 4 MB receive window & TCP `nodelay`
 - **Telnet (`RFC 854 / 1073 / 1091`)**
-  - `IAC` 옵션 협상(`ECHO`, `SGA`, `TTYPE`, `NAWS`) 및 창 크기 자동 반영
-  - 64 KB 수신 버퍼 + 제어 문자 미포함 데이터 고속 직통 경로
-- **터미널 유지신호 (Keepalive)**
-  - 세션별 Keepalive ON/OFF 및 전송 주기(`5~3600초`, 기본 `30초`) 설정
-  - SSH(`keepalive@openssh.com`) 및 Telnet(`IAC NOP`) 모두 지원하여 방화벽/NAT 유휴 연결 끊김 방지
+  - `IAC` option negotiation (`ECHO`, `SGA`, `TTYPE`, `NAWS`) and automatic terminal size synchronization
+  - 64 KB receive buffer with a fast-path passthrough for plain data without control bytes
+- **Terminal Keepalive**
+  - Per-session Keepalive ON/OFF toggle and configurable interval (`5–3600s`, default `30s`)
+  - Supports both SSH (`keepalive@openssh.com`) and Telnet (`IAC NOP`) to prevent firewall/NAT idle disconnects
 
 ### Terminal Emulation & Rendering
-- **VT100 / VT220 / xterm-256color / 24-bit TrueColor** (`vte` 상태 머신)
-- 기본 / 대체 화면 버퍼 지원 (`vim`, `nano`, `htop`, `tmux`, `less`, `mc` 완벽 호환)
-- **한글 / CJK 전각 문자 폭(`unicode-width`)** 및 **Windows IME 조합창 커서 위치 추적**
-- **고속 Win32 GDI 증분 렌더링**
-  - 더블 버퍼링 + 행 단위 Dirty 추적 + 부분 `BitBlt`
-  - `DC_BRUSH` / `DC_PEN` 스톡 객체 활용(프레임당 GDI 핸들 할당 0회)
-  - 유휴 시 0ms 즉시 에코, 대량 출력 시 120 FPS(`8ms`) 코얼레싱
+- **VT100 / VT220 / xterm-256color / 24-bit TrueColor** powered by the `vte` state machine
+- Primary and alternate screen buffers (full compatibility with `vim`, `nano`, `htop`, `tmux`, `less`, `mc`)
+- **Korean / CJK wide-character width (`unicode-width`)** and **Windows IME composition window cursor tracking**
+- **High-Speed Incremental Win32 GDI Renderer**
+  - Double buffering + per-row dirty tracking + partial `BitBlt`
+  - Uses stock `DC_BRUSH` / `DC_PEN` objects (zero GDI handle allocations per frame)
+  - 0 ms immediate echo when idle, 120 FPS (`8 ms`) coalescing under heavy output
 
 ### Productivity & Customization
-- **멀티 탭 & 세션 프로필 관리**: 여러 서버 동시 접속, 세션 저장/복제/삭제, Windows DPAPI(`CryptProtectData`) 기반 사용자별 비밀번호 암호화 저장
-- **글꼴 및 크기 설정**: PC에 설치된 고정폭/시스템 글꼴 자동 탐색, `7~36pt` 크기 조절, 실시간 미리보기 및 `Ctrl + +/-/휠` 줌
-- **세션 출력 로그 기록**: ANSI 제어 시퀀스를 자동 제거한 읽기 쉬운 `.log` 파일 저장 (자동/수동 토글, 64 KB 버퍼링)
-- **포터블 모드 지원**: 실행 파일 옆에 `sessions.json`이 존재하면 포터블 모드로 동작, 기본값은 `%APPDATA%\starT\sessions.json`
+- **Multi-Tab & Session Profile Manager**: Connect to multiple servers simultaneously; save, duplicate, and delete sessions; encrypt saved passwords per Windows user account via Windows DPAPI (`CryptProtectData`)
+- **Font & Size Customization**: Automatic discovery of installed monospace/system fonts, `7–36pt` sizing, live preview, and `Ctrl + +/-/Wheel` zoom
+- **Session Output Logging**: Save readable `.log` files with ANSI control sequences automatically stripped (auto/manual toggle, 64 KB buffering)
+- **Portable Mode**: Runs in portable mode if `sessions.json` exists next to `starT.exe`; otherwise stores settings in `%APPDATA%\starT\sessions.json`
 
 ### Multi-Language UI
-- **4개 언어 기본 내장**: 한국어 (`KR`), English (`EN`), 日本語 (`JP`), 中文简体 (`CN`)
-- Windows OS 언어 자동 감지(`GetUserDefaultUILanguage`) + 상단 `[KR/EN/JP/CN]` 버튼 또는 `Shift + 우클릭` 메뉴에서 즉시 전환
+- **4 Built-In Languages**: Korean (`KR`), English (`EN`), Japanese (`JP`), Simplified Chinese (`CN`)
+- Automatic Windows OS locale detection (`GetUserDefaultUILanguage`) + instant switching via the top `[KR/EN/JP/CN]` button or `Shift + Right-Click` menu
 
 ---
 
 ## Performance
 
-릴리즈 빌드(`opt-level = 3`, `lto = "fat"`, `codegen-units = 1`, `panic = "abort"`, `strip = true`) 기준 실측치입니다.
+Measured on a release build (`opt-level = 3`, `lto = "fat"`, `codegen-units = 1`, `panic = "abort"`, `strip = true`):
 
 | Metric | Result |
 | --- | --- |
@@ -79,30 +108,30 @@ Electron, WebView2, GTK 같은 무거운 런타임 없이 **단일 `.exe` 파일
 
 ## Quick Start & CLI Usage
 
-### GUI 실행
-`starT.exe`를 실행하면 세션 관리 및 새 접속 창이 열립니다. 저장된 세션을 더블클릭하거나 호스트 정보를 입력해 바로 접속할 수 있습니다.
+### GUI Launch
+Launch `starT.exe` to open the Session Manager & Quick Connect dialog. Double-click a saved session or enter host details to connect immediately.
 
-### CLI 빠른 접속
-터미널이나 바로가기에서 인자를 전달해 즉시 접속할 수 있습니다.
+### CLI Quick Connect
+Pass connection arguments from a terminal or Windows shortcut to connect directly:
 
 ```powershell
-# SSH 접속 (비밀번호 / 키파일)
+# SSH connection (password / key file)
 starT.exe ssh://root@192.168.1.10:22
 starT.exe ssh://user@192.168.1.10:22 -i C:\keys\id_ed25519 -k 30
 starT.exe -i C:\keys\id_ed25519 user@192.168.1.10
 
-# Telnet 접속 (유지신호 60초)
+# Telnet connection (60s keepalive)
 starT.exe telnet://192.168.1.10:23 -k 60
 
-# 유지신호 비활성화
+# Disable keepalive
 starT.exe ssh://user@192.168.1.10 -k 0
 ```
 
 | CLI Flag | Description |
 | --- | --- |
-| `-i`, `--key`, `--identity <path>` | SSH 개인키 파일 경로 지정 (`.pem`, OpenSSH, `.ppk`) |
-| `-p`, `--port <port>` | 접속 포트 지정 |
-| `-k`, `--keepalive <seconds>` | 유지신호 전송 주기(초), `0` 입력 시 비활성화 |
+| `-i`, `--key`, `--identity <path>` | Path to SSH private key file (`.pem`, OpenSSH, `.ppk`) |
+| `-p`, `--port <port>` | Target connection port |
+| `-k`, `--keepalive <seconds>` | Keepalive interval in seconds (`0` to disable) |
 
 ---
 
@@ -110,19 +139,19 @@ starT.exe ssh://user@192.168.1.10 -k 0
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl + N` / `Ctrl + T` | 새 접속 / 세션 관리 창 열기 |
-| `Ctrl + W` / 탭 휠 클릭 | 현재 탭 닫기 |
-| `Ctrl + Tab` / `Ctrl + Shift + Tab` | 다음 / 이전 탭 전환 |
-| `Ctrl + 1` ~ `9` | 해당 번호 탭으로 이동 |
-| `Ctrl + Shift + R` | 현재 탭 재접속 |
-| `Ctrl + Shift + C` / `Ctrl + Insert` | 선택 영역 복사 (`Ctrl + C`는 선택 시 복사, 미선택 시 `SIGINT`) |
-| `Ctrl + Shift + V` / `Shift + Insert` | 클립보드 붙여넣기 (Bracketed Paste 지원) |
-| `우클릭` | 선택 영역이 있으면 복사, 없으면 붙여넣기 (PuTTY 스타일) |
-| `Shift + 우클릭` | 컨텍스트 메뉴 (복사, 붙여넣기, 로그, 화면 지우기, 글꼴, 언어) |
-| `Ctrl + Shift + L` | 세션 출력 로그 파일 기록 시작 / 중지 |
-| `Ctrl + Shift + K` | 화면 및 스크롤백 버퍼 지우기 |
-| `Ctrl + +` / `-` / `0` (또는 `Ctrl + 휠`) | 글꼴 크기 확대 / 축소 / 기본값 복원 |
-| `Shift + PageUp` / `PageDown` | 스크롤백 페이지 이동 |
+| `Ctrl + N` / `Ctrl + T` | Open New Connection / Session Manager dialog |
+| `Ctrl + W` / Middle-click tab | Close current tab |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Switch to next / previous tab |
+| `Ctrl + 1` – `9` | Jump to tab by index |
+| `Ctrl + Shift + R` | Reconnect current tab |
+| `Ctrl + Shift + C` / `Ctrl + Insert` | Copy selection (`Ctrl + C` copies when text is selected, otherwise sends `SIGINT`) |
+| `Ctrl + Shift + V` / `Shift + Insert` | Paste from clipboard (supports Bracketed Paste) |
+| `Right-Click` | Copy if text is selected, otherwise paste (PuTTY style) |
+| `Shift + Right-Click` | Context menu (Copy, Paste, Log, Clear Screen, Font, Language) |
+| `Ctrl + Shift + L` | Start / stop session output log recording |
+| `Ctrl + Shift + K` | Clear screen and scrollback buffer |
+| `Ctrl + +` / `-` / `0` (or `Ctrl + Wheel`) | Zoom font size in / out / reset to default |
+| `Shift + PageUp` / `PageDown` | Scroll up / down through scrollback buffer |
 
 ---
 
@@ -135,6 +164,7 @@ starT/
 ├── app.rc                      # Win32 resource script (128x128 ICO, manifest, version info)
 ├── app.manifest                # ComCtl32 v6 visual styles, PerMonitorV2 DPI, asInvoker
 ├── app.ico                     # Multi-resolution 32-bit DIB icon (16~128px)
+├── starT.png                   # README logo image (240x240 PNG)
 ├── assets/
 │   └── starT_icon.png          # Source transparent PNG logo
 └── src/
@@ -162,7 +192,7 @@ starT/
 
 ### Prerequisites
 - **Windows 10 / 11 (x64)**
-- **Rust 1.89+** (`x86_64-pc-windows-gnu` + MinGW-w64 GCC/windres, 또는 `x86_64-pc-windows-msvc` + VS Build Tools)
+- **Rust 1.89+** (`x86_64-pc-windows-gnu` + MinGW-w64 GCC/windres, or `x86_64-pc-windows-msvc` + VS Build Tools)
 
 ### Build & Test (MinGW / MSYS2)
 
@@ -177,14 +207,14 @@ cargo test --release -- --nocapture
 cargo build --release
 ```
 
-빌드 완료 후 `target\release\starT.exe`가 생성됩니다.
+After building, the release binary is located at `target\release\starT.exe`.
 
 ---
 
 ## Security & Windows SmartScreen Note
 
-- **비밀번호 저장**: 세션 프로필에서 비밀번호 저장을 선택한 경우 평문으로 저장하지 않고 Windows **DPAPI (`CryptProtectData`)** 로 현재 Windows 사용자 계정 전용 암호화를 적용합니다.
-- **Windows SmartScreen 경고 안내**: 코드 서명 인증서가 없는 오픈소스/자체 빌드 실행 파일은 Windows 11 최초 실행 시 *"Windows의 PC 보호"* 경고가 표시될 수 있습니다. 직접 소스에서 빌드하거나 신뢰할 수 있는 릴리즈인 경우 **`추가 정보` → `실행`** 으로 실행할 수 있으며, 정식 배포 시에는 Authenticode 코드 서명(`signtool`)을 권장합니다.
+- **Password Storage**: When saving a password in a session profile, StarT never stores it in plaintext — it encrypts it using Windows **DPAPI (`CryptProtectData`)** scoped exclusively to the current Windows user account.
+- **Windows SmartScreen Notice**: Unsigned open-source or self-built executables may trigger a *"Windows protected your PC"* SmartScreen prompt on first launch in Windows 11. If you built from source or downloaded from the official releases page, click **`More info` → `Run anyway`** to proceed. For public enterprise distribution, Authenticode code signing (`signtool`) is recommended.
 
 ---
 
